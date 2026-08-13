@@ -32,7 +32,7 @@ export default function Quality() {
               src="/images/prod-qclab.jpg"
               alt="Food testing laboratory bench"
               fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
+              sizes="(max-width: 1023px) calc(100vw - 3rem), (max-width: 1400px) 45vw, 620px"
               className="object-cover"
             />
           </div>

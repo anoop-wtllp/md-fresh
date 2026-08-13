@@ -21,7 +21,7 @@ export default function Packaging() {
             src="/images/prod-packaging.jpg"
             alt="Vacuum-sealed frozen food packaging formats"
             fill
-            sizes="(max-width: 1024px) 100vw, 45vw"
+            sizes="(max-width: 1023px) calc(100vw - 3rem), (max-width: 1400px) 45vw, 620px"
             className="object-cover"
           />
         </div>

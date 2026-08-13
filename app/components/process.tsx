@@ -157,7 +157,7 @@ export default function Process() {
                   src={step.image}
                   alt={step.title}
                   fill
-                  sizes="(max-width: 1024px) 90vw, 27vw"
+                  sizes="(max-width: 1023px) calc(100vw - 6rem), 25vw"
                   className="object-cover"
                 />
               </div>

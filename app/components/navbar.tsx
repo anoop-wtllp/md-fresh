@@ -42,6 +42,9 @@ export default function Navbar() {
             width={338}
             height={171}
             priority
+            // renders 71px wide when scrolled, 87px when not — without this the
+            // 2x srcset entry is a 750px source for an 88px logo
+            sizes="88px"
             className={`w-auto transition-all duration-300 ${
               scrolled ? "h-9" : "h-11"
             }`}

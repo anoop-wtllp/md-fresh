@@ -134,5 +134,45 @@
     "licence": "CC BY-SA 4.0",
     "artist": "Kpsudeep",
     "page": "https://commons.wikimedia.org/wiki/File:Bunches_of_coriander_leaves.jpg"
+  },
+  {
+    "id": "veg-broccoli",
+    "file": "veg/veg-broccoli.png",
+    "title": "File:Broccoli.png",
+    "licence": "CC BY-SA 3.0",
+    "artist": "Tiia Monto",
+    "page": "https://commons.wikimedia.org/wiki/File:Broccoli.png"
+  },
+  {
+    "id": "veg-spinach",
+    "file": "veg/veg-spinach.png",
+    "title": "File:Spinach leaves.png",
+    "licence": "CC BY-SA 4.0",
+    "artist": "Tiia Monto",
+    "page": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.png"
+  },
+  {
+    "id": "veg-pepper",
+    "file": "veg/veg-pepper.png",
+    "title": "File:Palermo red pepper.png",
+    "licence": "CC BY-SA 4.0",
+    "artist": "Tiia Monto",
+    "page": "https://commons.wikimedia.org/wiki/File:Palermo_red_pepper.png"
+  },
+  {
+    "id": "veg-chilli",
+    "file": "veg/veg-chilli.png",
+    "title": "File:Habanero.png",
+    "licence": "CC BY-SA 4.0",
+    "artist": "Tiia Monto",
+    "page": "https://commons.wikimedia.org/wiki/File:Habanero.png"
+  },
+  {
+    "id": "veg-squash",
+    "file": "veg/veg-squash.png",
+    "title": "File:Patty pan.png",
+    "licence": "CC BY-SA 3.0",
+    "artist": "Tiia Monto",
+    "page": "https://commons.wikimedia.org/wiki/File:Patty_pan.png"
   }
 ]

@@ -47,7 +47,7 @@ export default function BrandMarquee() {
                 src={src}
                 alt=""
                 fill
-                sizes="260px"
+                sizes="(max-width: 639px) 200px, 260px"
                 className="object-cover"
               />
             </div>

@@ -185,7 +185,7 @@ export default function ProductRing() {
                       src={p.image}
                       alt={p.name}
                       fill
-                      sizes="260px"
+                      sizes="(max-width: 639px) 144px, (max-width: 1023px) 184px, 248px"
                       className="object-cover"
                     />
                   </div>

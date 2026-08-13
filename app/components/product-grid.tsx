@@ -97,11 +97,12 @@ export default function ProductGrid() {
                 className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink/5 bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-fresh/10"
               >
                 <div className="relative aspect-square overflow-hidden bg-frost">
+                  {/* 2 cols → 3 at md → 4 at lg, then frozen by the 1400px container */}
                   <Image
                     src={p.image}
                     alt={p.name}
                     fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
+                    sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1400px) 25vw, 320px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   {p.isNew ? (

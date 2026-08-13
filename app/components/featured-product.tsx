@@ -31,7 +31,7 @@ export default function FeaturedProduct() {
               src={active}
               alt={FEATURED.name}
               fill
-              sizes="(max-width: 1024px) 100vw, 45vw"
+              sizes="(max-width: 1023px) calc(100vw - 3rem), (max-width: 1400px) 45vw, 630px"
               className="object-cover"
             />
             <span className="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full bg-fresh px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-white uppercase">
@@ -57,7 +57,7 @@ export default function FeaturedProduct() {
                   src={t.image}
                   alt={t.name}
                   fill
-                  sizes="120px"
+                  sizes="(max-width: 1023px) 23vw, 150px"
                   className="object-cover"
                 />
               </button>

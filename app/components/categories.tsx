@@ -99,10 +99,12 @@ export default function Categories() {
         />
 
         <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {/* the artwork sits in a scale-115 parallax wrapper, so every value
+              below is the column width with that 15% overdraw folded in */}
           <CategoryCard
             {...tall}
             className="min-h-[420px] lg:min-h-[640px]"
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 1023px) 115vw, (max-width: 1400px) 58vw, 790px"
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-1">
             {rest.map((c) => (
@@ -110,7 +112,7 @@ export default function Categories() {
                 key={c.title}
                 {...c}
                 className="min-h-[200px] lg:min-h-[200px]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 639px) 115vw, (max-width: 1400px) 58vw, 790px"
               />
             ))}
           </div>

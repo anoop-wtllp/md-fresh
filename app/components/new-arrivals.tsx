@@ -28,11 +28,12 @@ export default function NewArrivals() {
                 data-tilt
                 className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white"
               >
+                {/* 2 cols → 3 at md → 5 at lg, then frozen by the 1400px container */}
                 <Image
                   src={p.image}
                   alt={p.name}
                   fill
-                  sizes="(max-width: 768px) 50vw, 20vw"
+                  sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, (max-width: 1400px) 20vw, 260px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-berry px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-white uppercase">

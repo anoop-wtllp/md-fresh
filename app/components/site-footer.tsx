@@ -28,6 +28,8 @@ export default function SiteFooter() {
                 alt="G-Fresh"
                 width={338}
                 height={171}
+                // h-10 on a 338x171 mark is 79px wide; see the navbar note
+                sizes="80px"
                 className="h-10 w-auto"
               />
             </span>

@@ -93,11 +93,17 @@ export default function ProductShowcase() {
                         : "cursor-pointer shadow-sm ring-4 ring-white blur-[1.5px] hover:blur-0"
                     }`}
                   >
+                    {/* the stage disc is 74% of a 540px-max frame, the queue
+                        thumbs only 15% — they must not share one `sizes` */}
                     <Image
                       src={p.image}
                       alt={p.name}
                       fill
-                      sizes="(max-width: 1024px) 60vw, 30vw"
+                      sizes={
+                        isStage
+                          ? "(max-width: 599px) 56vw, 400px"
+                          : "(max-width: 599px) 12vw, 84px"
+                      }
                       className="object-cover"
                     />
                   </button>

@@ -65,11 +65,12 @@ export default function BestSellers() {
               className="rounded-3xl bg-white p-4 shadow-sm transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-fresh/10"
             >
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-frost-deep">
+                {/* card is 260px → 300px at sm, less the 16px inner padding */}
                 <Image
                   src={p.image}
                   alt={p.name}
                   fill
-                  sizes="300px"
+                  sizes="(max-width: 639px) 228px, 268px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

@@ -240,7 +240,9 @@ export default function PageHero({
                           src={img.src}
                           alt={img.alt}
                           fill
-                          sizes="(max-width: 1024px) 80vw, 380px"
+                          // the stage is hard-capped by max-w at each
+                          // breakpoint, so these are exact, not viewport-relative
+                          sizes="(max-width: 639px) 290px, (max-width: 1023px) 360px, 420px"
                           className="object-cover"
                           priority={i === images.length - 1}
                         />

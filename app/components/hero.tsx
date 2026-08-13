@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight, MessageCircle, Snowflake, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { COMPANY } from "../lib/data";
 import { gsap } from "../lib/use-reveal";
+import HeroProduce from "./hero-produce";
 
 const STATS = [
   { value: "2010", label: "Established" },
@@ -17,7 +17,7 @@ const STATS = [
 /**
  * The hero runs two independent animation systems:
  *
- *  1. An entrance timeline on load (masked line reveals, curtain image wipe).
+ *  1. An entrance timeline on load (masked line reveals, produce popping in).
  *  2. A scrubbed timeline that parallaxes the layers apart as you scroll out.
  *
  * They deliberately target DIFFERENT elements. Animating the same property on
@@ -43,20 +43,19 @@ export default function Hero() {
         });
 
         intro
-          .from("[data-media-mask]", {
-            yPercent: 101,
-            duration: 1.4,
-            ease: "expo.out",
-          })
+          .from("[data-hero-badge]", { opacity: 0, y: 20, duration: 0.7 })
           .from(
-            "[data-media-inner]",
-            { yPercent: -60, duration: 1.4, ease: "expo.out" },
-            "<",
-          )
-          .from(
-            "[data-hero-badge]",
-            { opacity: 0, y: 20, duration: 0.7 },
-            "-=1.05",
+            // the produce lands while the headline is still rising, so the two
+            // columns arrive together rather than one after the other
+            "[data-veg-pop]",
+            {
+              opacity: 0,
+              scale: 0.4,
+              duration: 1,
+              ease: "back.out(1.7)",
+              stagger: { each: 0.1, from: "random" },
+            },
+            "-=0.45",
           )
           .from(
             "[data-hero-line]",
@@ -97,14 +96,23 @@ export default function Hero() {
           )
           .from("[data-cue-inner]", { opacity: 0, duration: 0.6 }, "-=0.4");
 
-        // ---------- 2. slow ken burns drift, runs forever ----------
-        gsap.to("[data-kenburns]", {
-          scale: 1.14,
-          duration: 18,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-        });
+        // ---------- 2. produce breathes while the page sits still ----------
+        // Periods are derived from the index rather than randomised so the
+        // pieces never fall into visible lockstep, and so a refresh looks the
+        // same twice.
+        gsap.utils
+          .toArray<HTMLElement>("[data-veg-float]")
+          .forEach((piece, i) => {
+            gsap.to(piece, {
+              yPercent: i % 2 === 0 ? -9 : -6,
+              rotate: i % 2 === 0 ? 4 : -5,
+              duration: 3.4 + i * 0.55,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              delay: i * 0.3,
+            });
+          });
 
         // ---------- 3. scroll-out: layers separate at different rates ----------
         const out = gsap.timeline({
@@ -113,13 +121,35 @@ export default function Hero() {
             start: "top top",
             end: "bottom top",
             scrub: 0.6,
+            // the produce distances below are measured from live geometry, so
+            // they have to be recomputed whenever the layout changes
+            invalidateOnRefresh: true,
           },
           defaults: { ease: "none" },
         });
 
+        // How far a piece travels as the hero scrolls away: outward from the
+        // centre of its own stage, so the ring blooms apart instead of sliding
+        // off as one slab, and upward on top of that so the whole group still
+        // leaves with the section. Measured once per refresh, not per tick.
+        const bloom = (target: Element, axis: "x" | "y") => {
+          const stage = (target as HTMLElement).closest("[data-veg-stage]");
+          if (!stage) return 0;
+          const s = stage.getBoundingClientRect();
+          const b = target.getBoundingClientRect();
+          const depth = parseFloat(
+            (target as HTMLElement).dataset.depth ?? "1",
+          );
+          if (axis === "x") {
+            const dx = b.left + b.width / 2 - (s.left + s.width / 2);
+            return (dx / (s.width / 2)) * 130 * depth;
+          }
+          const dy = b.top + b.height / 2 - (s.top + s.height / 2);
+          return (dy / (s.height / 2)) * 90 * depth - 150 * depth;
+        };
+
         out
           .to("[data-hero-copy]", { y: -110, opacity: 0 }, 0)
-          .to("[data-hero-media]", { yPercent: 14, scale: 1.07 }, 0)
           .to(
             "[data-card-slot]",
             {
@@ -131,7 +161,20 @@ export default function Hero() {
           )
           .to("[data-hero-stats]", { y: -40, opacity: 0 }, 0)
           .to("[data-hero-cue]", { opacity: 0 }, 0)
-          .to("[data-hero-wash]", { yPercent: 22, opacity: 0.4 }, 0);
+          .to("[data-hero-wash]", { yPercent: 22, opacity: 0.4 }, 0)
+          .to(
+            "[data-veg]",
+            {
+              x: (_i, target: Element) => bloom(target, "x"),
+              y: (_i, target: Element) => bloom(target, "y"),
+              rotate: (i: number) => (i % 2 === 0 ? -22 : 20),
+              opacity: 0,
+              // finishes at ~62% of the hero's scroll so the produce is gone
+              // before it would otherwise drift up behind the fixed navbar
+              duration: 0.62,
+            },
+            0,
+          );
 
         return () => {
           intro.kill();
@@ -207,105 +250,25 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ---------- right: artwork + floating glass cards ---------- */}
+        {/* ---------- right: the produce stage ---------- */}
         <div className="relative">
+          <HeroProduce />
+
           <div
-            data-hero-media
-            className="blob-media relative aspect-[5/4] w-full overflow-hidden bg-frost shadow-2xl shadow-fresh/20 lg:aspect-[4/3.4]"
+            data-card-slot
+            data-depth="0.8"
+            className="absolute -bottom-2 right-2 lg:right-6"
           >
-            <div data-media-mask className="absolute inset-0 overflow-hidden">
-              <div data-media-inner className="absolute inset-0">
-                <div data-kenburns className="absolute inset-0">
-                  <Image
-                    src="/images/hero-cutveg.jpg"
-                    alt="Freshly cut vegetables moving into the IQF freezing line"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 55vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* cinematic vignette */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-fresh/35 via-transparent to-transparent" />
-            <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_120px_rgba(14,40,20,0.28)]" />
-          </div>
-
-          {/* floating cards — each slot parallaxes at its own depth */}
-          <div className="pointer-events-none absolute inset-0">
-            <div
-              data-card-slot
-              data-depth="1.7"
-              className="pointer-events-auto absolute -top-4 -left-4 hidden sm:block lg:-left-14"
+            <a
+              data-hero-card
+              href={COMPANY.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-fresh px-5 py-3 text-sm font-medium text-white shadow-xl shadow-fresh/25 transition-transform hover:-translate-y-0.5"
             >
-              <div
-                data-hero-card
-                className="glass rounded-3xl border border-white/60 px-5 py-4 shadow-xl shadow-fresh/10"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-ice text-ink">
-                    <Snowflake className="size-4" />
-                  </span>
-                  <div>
-                    <p className="tabular display text-xl text-ink">−18°C</p>
-                    <p className="text-[11px] tracking-wide text-ink/50">
-                      Unbroken cold chain
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div
-              data-card-slot
-              data-depth="1.15"
-              className="pointer-events-auto absolute top-1/3 right-2 sm:-right-3 lg:-right-10"
-            >
-              <div
-                data-hero-card
-                className="glass rounded-3xl border border-white/60 px-5 py-4 shadow-xl shadow-fresh/10"
-              >
-                <p className="tabular display text-2xl text-ink">10–12 min</p>
-                <p className="text-[11px] tracking-wide text-ink/50">
-                  IQF freeze time
-                </p>
-              </div>
-            </div>
-
-            <div
-              data-card-slot
-              data-depth="2.1"
-              className="pointer-events-auto absolute bottom-16 -left-3 hidden sm:block lg:-left-10"
-            >
-              <div
-                data-hero-card
-                className="glass rounded-3xl border border-white/60 px-5 py-4 shadow-xl shadow-fresh/10"
-              >
-                <p className="tabular display text-2xl text-ink">Since 2010</p>
-                <p className="text-[11px] tracking-wide text-ink/50">
-                  Farm-to-freezer since day one
-                </p>
-              </div>
-            </div>
-
-            <div
-              data-card-slot
-              data-depth="0.8"
-              className="pointer-events-auto absolute -bottom-5 right-4 lg:right-10"
-            >
-              <a
-                data-hero-card
-                href={COMPANY.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-fresh px-5 py-3 text-sm font-medium text-white shadow-xl shadow-fresh/25 transition-transform hover:-translate-y-0.5"
-              >
-                <MessageCircle className="size-4" />
-                WhatsApp Us
-              </a>
-            </div>
+              <MessageCircle className="size-4" />
+              WhatsApp Us
+            </a>
           </div>
         </div>
       </div>

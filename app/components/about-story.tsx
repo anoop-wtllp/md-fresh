@@ -25,7 +25,7 @@ export default function AboutStory() {
             src="/images/farmer.jpg"
             alt="A contract farmer in the Aligarh agri-belt"
             fill
-            sizes="(max-width: 1024px) 100vw, 45vw"
+            sizes="(max-width: 1023px) 110vw, (max-width: 1400px) 50vw, 700px"
             className="scale-110 object-cover"
             data-speed="0.94"
           />
