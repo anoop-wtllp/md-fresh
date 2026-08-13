@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette pulled from the G-Fresh mark: leaf green, wordmark red, white. */
+  --color-ink: #16281b; /* text only — never a page surface */
+  --color-fresh: #2e7d32; /* primary green: buttons, big surfaces */
+  --color-leaf: #7ab829; /* bright leaf green: gradients, accents */
+  --color-berry: #c1272d; /* wordmark red: badges, small accents */
+  --color-mango: #f2a413; /* fruit accent */
+  --color-fresh-soft: #e8f3e5;
+  --color-frost: #f5f9f2;
+  --color-frost-deep: #eaf2e6;
+  --color-ice: #ddeef0; /* cold-chain callouts */
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  /* `clip`, not `hidden`: hidden would make body a scroll container and
+     fight ScrollSmoother, which drives scrolling from the window. */
+  overflow-x: clip;
+}
+
+/* Before ScrollSmoother initialises these are plain divs; afterwards it takes
+   over positioning. Declaring the wrapper avoids a flash of unstyled layout. */
+#smooth-wrapper {
+  overflow: hidden;
+}
+
+/* Headline sizing: tight tracking on the massive display type. */
+.display {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.overline {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Glassmorphism used by the floating hero metric cards. */
+@utility glass {
+  background: color-mix(in srgb, #ffffff 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-x 48s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Coverflow depth for the pinned process timeline (added by JS on desktop). */
+.process-3d {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.process-3d [data-step] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---------- inner-page hero image stack ---------- */
+.ph-stage {
+  perspective: 1400px;
+  perspective-origin: 55% 45%;
+  transform-style: preserve-3d;
+}
+
+.ph-slot {
+  transform-style: preserve-3d;
+}
+
+/* ---------- 3D product ring ----------
+   Default layout is a plain centred gallery, so reduced-motion and no-JS
+   visitors get something readable. JS adds `ring-3d` to switch the same
+   markup onto a rotating cylinder. */
+.ring-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+}
+
+.ring-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.ring-item {
+  width: 150px;
+  height: 195px;
+  flex: none;
+}
+
+.ring-track.ring-3d {
+  position: relative;
+  display: block;
+  height: 260px;
+  padding: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ring-track.ring-3d > .ring-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -97px;
+  margin-left: -75px;
+  backface-visibility: hidden;
+}
+
+@media (min-width: 1024px) {
+  .ring-item {
+    width: 210px;
+    height: 270px;
+  }
+  .ring-track.ring-3d {
+    height: 330px;
+  }
+  .ring-track.ring-3d > .ring-item {
+    margin-top: -135px;
+    margin-left: -105px;
+  }
+}
+
+/* Travelling tick inside the hero scroll cue. */
+@keyframes cue-travel {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.hero-cue-line {
+  animation: cue-travel 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-cue-line,
+  .spin-slow {
+    animation: none;
+  }
+}
