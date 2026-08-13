@@ -232,7 +232,9 @@ export default function PageHero({
                     <div data-ph-card className="absolute inset-0">
                       <div
                         data-ph-tilt
-                        className="absolute inset-0 overflow-hidden rounded-[2rem] bg-frost shadow-xl shadow-fresh/15"
+                        className={`absolute inset-0 overflow-hidden bg-frost shadow-xl shadow-fresh/15 ${
+                          i % 2 === 0 ? "blob-media" : "blob-media-alt"
+                        }`}
                       >
                         <Image
                           src={img.src}

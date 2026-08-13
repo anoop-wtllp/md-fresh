@@ -30,9 +30,16 @@ body {
 }
 
 /* Before ScrollSmoother initialises these are plain divs; afterwards it takes
-   over positioning. Declaring the wrapper avoids a flash of unstyled layout. */
+   over positioning.
+
+   `!important` is deliberate: on touch devices ScrollSmoother disables itself
+   (smoothTouch: 0) and writes `position: relative; overflow: visible` inline,
+   which beats a plain rule and leaves nothing clipping sideways overflow.
+   `clip` on one axis with `visible` on the other does NOT create a scroll
+   container, so vertical scrolling and ScrollTrigger pinning are unaffected. */
 #smooth-wrapper {
   overflow: hidden;
+  overflow-x: clip !important;
 }
 
 /* Headline sizing: tight tracking on the massive display type. */
@@ -96,6 +103,43 @@ body {
 .process-3d [data-step] {
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+/* ---------- organic "blob" media shapes ----------
+   Percentage border-radius is relative to the box, so values in the 24–36%
+   band give a soft irregular shape that still reads as a photo. Anything
+   near 50% collapses into an ellipse. */
+@keyframes blob-morph {
+  0% {
+    border-radius: 34% 26% 32% 28% / 28% 34% 26% 32%;
+  }
+  33% {
+    border-radius: 26% 34% 28% 32% / 34% 26% 32% 28%;
+  }
+  66% {
+    border-radius: 32% 28% 34% 26% / 26% 32% 28% 34%;
+  }
+  100% {
+    border-radius: 34% 26% 32% 28% / 28% 34% 26% 32%;
+  }
+}
+
+.blob-media {
+  border-radius: 34% 26% 32% 28% / 28% 34% 26% 32%;
+  animation: blob-morph 18s ease-in-out infinite;
+}
+
+/* second variant, offset so stacked plates never morph in lockstep */
+.blob-media-alt {
+  border-radius: 28% 32% 26% 34% / 32% 28% 34% 26%;
+  animation: blob-morph 22s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-media,
+  .blob-media-alt {
+    animation: none;
+  }
 }
 
 /* Soft corner wash used behind hero artwork. A rounded block leaves a hard
@@ -165,15 +209,15 @@ body {
 }
 
 .ring-item {
-  width: 132px;
-  height: 172px;
+  width: 164px;
+  height: 210px;
   flex: none;
 }
 
 .ring-track.ring-3d {
   position: relative;
   display: block;
-  height: 205px;
+  height: 232px;
   padding: 0;
   transform-style: preserve-3d;
   will-change: transform;
@@ -183,23 +227,53 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -86px;
-  margin-left: -66px;
+  margin-top: -105px;
+  margin-left: -82px;
   backface-visibility: hidden;
+}
+
+@media (min-width: 640px) {
+  .ring-item {
+    width: 208px;
+    height: 266px;
+  }
+  .ring-track.ring-3d {
+    height: 290px;
+  }
+  .ring-track.ring-3d > .ring-item {
+    margin-top: -133px;
+    margin-left: -104px;
+  }
 }
 
 @media (min-width: 1024px) {
   .ring-item {
-    width: 210px;
-    height: 270px;
+    width: 272px;
+    height: 316px;
   }
   .ring-track.ring-3d {
-    height: 330px;
+    height: 340px;
   }
   .ring-track.ring-3d > .ring-item {
-    margin-top: -135px;
-    margin-left: -105px;
+    margin-top: -158px;
+    margin-left: -136px;
   }
+}
+
+/* position dots under the ring */
+.ring-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, #ffffff 40%, transparent);
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.ring-dot.is-active {
+  width: 22px;
+  background: #ffffff;
 }
 
 /* Travelling tick inside the hero scroll cue. */

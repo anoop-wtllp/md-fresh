@@ -211,7 +211,7 @@ export default function Hero() {
         <div className="relative">
           <div
             data-hero-media
-            className="relative aspect-[5/4] w-full overflow-hidden rounded-[2.5rem] bg-frost shadow-xl shadow-fresh/10 lg:aspect-[4/3.4]"
+            className="blob-media relative aspect-[5/4] w-full overflow-hidden bg-frost shadow-2xl shadow-fresh/20 lg:aspect-[4/3.4]"
           >
             <div data-media-mask className="absolute inset-0 overflow-hidden">
               <div data-media-inner className="absolute inset-0">

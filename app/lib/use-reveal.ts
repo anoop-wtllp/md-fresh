@@ -39,11 +39,17 @@ export function useReveal<T extends HTMLElement>(options?: {
         const targets = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
         if (!targets.length) return;
 
+        // rotateX tips the top edge toward the viewer, and perspective
+        // magnifies it: a full-width card at -40deg/1000px projects ~37% wider
+        // than its layout box, which overflows the viewport on a phone and
+        // makes the page scroll sideways. Soften the tilt on small screens.
+        const small = window.matchMedia("(max-width: 640px)").matches;
+
         gsap.from(targets, {
           opacity: 0,
-          y: 50,
-          rotateX: -40,
-          transformPerspective: 1000,
+          y: small ? 36 : 50,
+          rotateX: small ? -16 : -40,
+          transformPerspective: small ? 1600 : 1000,
           transformOrigin: "50% 100%",
           duration: 0.9,
           ease: "power3.out",

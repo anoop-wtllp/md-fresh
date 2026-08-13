@@ -31,23 +31,25 @@ export default function Process() {
           // viewport centre. The track owns `x`, the cards own their own
           // rotation — never the same transform channel on one node.
           const cards = gsap.utils.toArray<HTMLElement>("[data-step]", track);
-          const setRotate = cards.map((c) =>
-            gsap.quickSetter(c, "rotateY", "deg"),
-          );
-          const setScale = cards.map((c) => gsap.quickSetter(c, "scale"));
-          const setOpacity = cards.map((c) => gsap.quickSetter(c, "opacity"));
 
           pin.classList.add("process-3d");
 
+          // Written as a raw transform string rather than via gsap.quickSetter:
+          // quickSetter expands the "scale" shorthand to the alias pair
+          // "scaleX,scaleY" and then falls through to setAttribute, which
+          // throws on every tick and takes ScrollTrigger's pin cleanup with it.
+          // Nothing else writes transform on these nodes on desktop.
           const render = () => {
             const centre = window.innerWidth / 2;
-            cards.forEach((card, i) => {
+            cards.forEach((card) => {
               const box = card.getBoundingClientRect();
               const offset = (box.left + box.width / 2 - centre) / centre;
               const clamped = gsap.utils.clamp(-1.4, 1.4, offset);
-              setRotate[i](-clamped * 26);
-              setScale[i](1 - Math.min(Math.abs(clamped), 1) * 0.12);
-              setOpacity[i](1 - Math.min(Math.abs(clamped), 1) * 0.45);
+              const away = Math.min(Math.abs(clamped), 1);
+              card.style.transform = `rotateY(${-clamped * 26}deg) scale(${
+                1 - away * 0.12
+              })`;
+              card.style.opacity = String(1 - away * 0.45);
             });
           };
 
@@ -74,6 +76,10 @@ export default function Process() {
           return () => {
             tween.kill();
             pin.classList.remove("process-3d");
+            cards.forEach((c) => {
+              c.style.transform = "";
+              c.style.opacity = "";
+            });
           };
         },
       );
@@ -84,9 +90,11 @@ export default function Process() {
         () => {
           gsap.from(gsap.utils.toArray<HTMLElement>("[data-step]", section), {
             opacity: 0,
-            y: 50,
-            rotateX: -40,
-            transformPerspective: 1000,
+            y: 40,
+            // gentle tilt: a steep perspective flip on a full-width card
+            // projects wider than the viewport and scrolls the page sideways
+            rotateX: -16,
+            transformPerspective: 1600,
             duration: 0.9,
             ease: "power3.out",
             stagger: 0.12,
