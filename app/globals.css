@@ -98,6 +98,17 @@ body {
   will-change: transform;
 }
 
+/* Soft corner wash used behind hero artwork. A rounded block leaves a hard
+   vertical seam on narrow screens, so this is a radial fade with no edges. */
+.hero-wash {
+  background: radial-gradient(
+    ellipse 125% 85% at 100% 0%,
+    var(--color-fresh-soft) 0%,
+    color-mix(in srgb, var(--color-fresh-soft) 45%, transparent) 38%,
+    transparent 68%
+  );
+}
+
 /* ---------- inner-page hero image stack ---------- */
 .ph-stage {
   perspective: 1400px;
@@ -107,6 +118,33 @@ body {
 
 .ph-slot {
   transform-style: preserve-3d;
+}
+
+/* Fan-out lives in CSS so the spread can tighten on small screens — inline
+   styles could not be made responsive. */
+.ph-slot-0 {
+  z-index: 1;
+  transform: translate3d(-16%, -9%, -190px) rotateY(17deg) rotateZ(-6deg);
+}
+.ph-slot-1 {
+  z-index: 2;
+  transform: translate3d(11%, 8%, -95px) rotateY(-12deg) rotateZ(5deg);
+}
+.ph-slot-2 {
+  z-index: 3;
+  transform: translate3d(0, 0, 0) rotateY(-5deg) rotateZ(-1.5deg);
+}
+
+@media (max-width: 640px) {
+  .ph-slot-0 {
+    transform: translate3d(-8%, -5%, -150px) rotateY(11deg) rotateZ(-4deg);
+  }
+  .ph-slot-1 {
+    transform: translate3d(6%, 4%, -75px) rotateY(-8deg) rotateZ(3deg);
+  }
+  .ph-slot-2 {
+    transform: translate3d(0, 0, 0) rotateY(-3deg) rotateZ(-1deg);
+  }
 }
 
 /* ---------- 3D product ring ----------
@@ -127,15 +165,15 @@ body {
 }
 
 .ring-item {
-  width: 150px;
-  height: 195px;
+  width: 132px;
+  height: 172px;
   flex: none;
 }
 
 .ring-track.ring-3d {
   position: relative;
   display: block;
-  height: 260px;
+  height: 205px;
   padding: 0;
   transform-style: preserve-3d;
   will-change: transform;
@@ -145,8 +183,8 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  margin-top: -97px;
-  margin-left: -75px;
+  margin-top: -86px;
+  margin-left: -66px;
   backface-visibility: hidden;
 }
 

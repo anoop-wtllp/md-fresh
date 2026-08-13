@@ -85,7 +85,7 @@ export default function FeaturedProduct() {
             {FEATURED.blurb}
           </p>
 
-          <div data-reveal className="mt-9 grid grid-cols-2 gap-4">
+          <div data-reveal className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-3xl border border-ink/5 bg-white p-5">
               <PackageCheck className="size-5 text-fresh" />
               <p className="tabular display mt-4 text-2xl text-ink">1 Tonne</p>
@@ -100,7 +100,7 @@ export default function FeaturedProduct() {
             </div>
           </div>
 
-          <div data-reveal className="mt-6 grid grid-cols-2 gap-4">
+          <div data-reveal className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="overline text-ink/40">Pack Size</span>
               <select

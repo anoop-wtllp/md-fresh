@@ -153,7 +153,7 @@ export default function Hero() {
       {/* soft green wash behind the artwork */}
       <div
         data-hero-wash
-        className="pointer-events-none absolute top-0 right-0 h-[75vh] w-[62vw] rounded-bl-[40rem] bg-gradient-to-b from-fresh-soft to-transparent"
+        className="hero-wash pointer-events-none absolute inset-0"
       />
 
       <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-14 px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:px-10">
@@ -261,7 +261,7 @@ export default function Hero() {
             <div
               data-card-slot
               data-depth="1.15"
-              className="pointer-events-auto absolute top-1/3 -right-3 lg:-right-10"
+              className="pointer-events-auto absolute top-1/3 right-2 sm:-right-3 lg:-right-10"
             >
               <div
                 data-hero-card

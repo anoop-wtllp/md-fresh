@@ -42,7 +42,8 @@ export default function ProductRing() {
 
         ring.classList.add("ring-3d");
 
-        const radius = () => (window.innerWidth < 1024 ? 290 : 460);
+        const radius = () =>
+          window.innerWidth < 640 ? 245 : window.innerWidth < 1024 ? 320 : 460;
 
         const place = () => {
           const r = radius();
@@ -137,22 +138,22 @@ export default function ProductRing() {
     >
       <div
         ref={pinRef}
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden py-20"
+        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-20"
       >
         {/* spotlight */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.28),transparent_62%)]" />
 
-        <div className="relative z-10 px-6 text-center">
+        <div className="relative z-10 text-center">
           <div className="flex justify-center">
             <Overline tone="light">The Range in Full</Overline>
           </div>
-          <h2 className="display mt-5 text-4xl text-white sm:text-5xl lg:text-6xl">
+          <h2 className="display mt-4 text-3xl text-white sm:mt-5 sm:text-4xl lg:text-6xl">
             Spin through the freezer
           </h2>
         </div>
 
         {/* ---------- the 3D stage ---------- */}
-        <div className="ring-stage relative z-10 my-10 w-full">
+        <div className="ring-stage relative z-10 my-5 w-full sm:my-8 lg:my-10">
           <div ref={ringRef} className="ring-track">
             {ITEMS.map((p) => (
               <div key={p.id} data-ring-item className="ring-item">
@@ -176,10 +177,10 @@ export default function ProductRing() {
         </div>
 
         {/* ---------- readout ---------- */}
-        <div className="relative z-10 px-6 text-center">
+        <div className="relative z-10 text-center">
           <span
             ref={nameRef}
-            className="display block text-2xl text-white sm:text-3xl"
+            className="display block text-xl text-white sm:text-2xl lg:text-3xl"
           >
             {ITEMS[0].name}
           </span>
@@ -188,7 +189,7 @@ export default function ProductRing() {
           </span>
           <Link
             href="/products"
-            className="group mt-7 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+            className="group mt-5 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 sm:mt-7 sm:px-7 sm:py-4"
           >
             See all 24 SKUs
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

@@ -18,12 +18,9 @@ import { gsap } from "../lib/use-reveal";
  *   [data-ph-tilt]                         → pointer parallax
  */
 
-/** Fan-out for the layered image stack, back plate first. */
-const SLOTS = [
-  { t: "translate3d(-16%, -9%, -190px) rotateY(17deg) rotateZ(-6deg)", z: 1 },
-  { t: "translate3d(11%, 8%, -95px) rotateY(-12deg) rotateZ(5deg)", z: 2 },
-  { t: "translate3d(0%, 0%, 0) rotateY(-5deg) rotateZ(-1.5deg)", z: 3 },
-];
+/* Fan-out for the layered stack lives in globals.css as .ph-slot-0/1/2 so the
+   spread can tighten on small screens; inline styles can't carry media
+   queries and the plates were clipping at the viewport edge on phones. */
 
 export default function PageHero({
   crumb,
@@ -159,7 +156,7 @@ export default function PageHero({
     >
       <div
         data-ph-wash
-        className="pointer-events-none absolute top-0 right-0 h-[520px] w-[52vw] rounded-bl-[32rem] bg-gradient-to-b from-fresh-soft to-transparent"
+        className="hero-wash pointer-events-none absolute inset-0"
       />
 
       <div
@@ -223,15 +220,14 @@ export default function PageHero({
 
         {/* ---------- 3D image stack ---------- */}
         {hasStack ? (
-          <div data-stack-drift className="relative">
-            <div className="ph-stage relative mx-auto aspect-[4/5] w-full max-w-[420px]">
+          <div data-stack-drift className="relative px-4 sm:px-0">
+            <div className="ph-stage relative mx-auto aspect-[4/5] w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[420px]">
               {images.slice(0, 3).map((img, i) => {
-                const slot = SLOTS[i] ?? SLOTS[SLOTS.length - 1];
+                const slot = Math.min(i, 2);
                 return (
                   <div
                     key={img.src}
-                    className="ph-slot absolute inset-0"
-                    style={{ transform: slot.t, zIndex: slot.z }}
+                    className={`ph-slot ph-slot-${slot} absolute inset-0`}
                   >
                     <div data-ph-card className="absolute inset-0">
                       <div
